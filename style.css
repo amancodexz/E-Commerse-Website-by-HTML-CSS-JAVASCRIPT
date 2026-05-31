@@ -1,0 +1,294 @@
+/* LuxeStore - Premium Custom Design System & Cinematic Transitions */
+
+/* Smooth view switching */
+.view-transition {
+  transition: opacity 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #faf8f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #e1dedf;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c7c4c5;
+}
+
+/* --- Search Overlay Cinematic Entrance --- */
+#search-overlay {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#search-overlay.open {
+  display: flex !important;
+  opacity: 1 !important;
+}
+#search-overlay.open #overlay-search-input {
+  animation: slide-up-text 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slide-up-text {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Pulse golden accent on overlay search input */
+#overlay-search-input:focus {
+  caret-color: #d0ac40;
+}
+
+/* Suggestion chips and tags */
+.suggestion-tag {
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.suggestion-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Live search results card */
+.live-search-card {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: card-fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes card-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Delay for cascade entry of search cards */
+.live-search-card:nth-child(1) { animation-delay: 0.05s; }
+.live-search-card:nth-child(2) { animation-delay: 0.1s; }
+.live-search-card:nth-child(3) { animation-delay: 0.15s; }
+.live-search-card:nth-child(4) { animation-delay: 0.2s; }
+.live-search-card:nth-child(5) { animation-delay: 0.25s; }
+.live-search-card:nth-child(6) { animation-delay: 0.3s; }
+
+/* --- Sidebar Filters Design System --- */
+
+/* Color Swatches premium ring indicator */
+#color-swatches-container button {
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+#color-swatches-container button:hover {
+  transform: scale(1.15);
+}
+#color-swatches-container button.active-swatch {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #000000;
+}
+
+/* Sizes rectangular chips modern active states */
+#size-chips-container button {
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+#size-chips-container button:hover {
+  border-color: #000000;
+}
+#size-chips-container button.active-size {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+  transform: scale(1.02);
+}
+
+/* Navigation Links underline animation */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #000000;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Outline search input button on zero-state matches */
+.zero-search-btn {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zero-search-btn:hover {
+  background-color: #222222;
+  letter-spacing: 0.05em;
+}
+
+/* Micro-interaction on product cards hover scale */
+.group img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover img {
+  transform: scale(1.03) translateY(-2px);
+}
+
+/* Load more button transition effects */
+#btn-load-more {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#btn-load-more:hover {
+  letter-spacing: 0.1em;
+  background-color: #000000;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* --- MOBILE FILTER DRAWER & BACKDROP TRANSITIONS --- */
+#filter-drawer-backdrop {
+  transition: opacity 0.3s ease;
+}
+#filter-drawer-backdrop.active {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+#mobile-filter-drawer {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#mobile-filter-drawer.open {
+  transform: translate-x(0) !important;
+}
+
+/* Materials filter chips */
+#m-material-chips-container button {
+  transition: all 0.25s ease;
+}
+#m-material-chips-container button.active-chip {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+/* --- HORIZONTAL SCROLL SHELF --- */
+.scroll-shelf {
+  display: flex !important;
+  flex-direction: row !important;
+  overflow-x: auto !important;
+  white-space: nowrap !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none !important;
+}
+.scrollbar-none {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* --- ACCORDION HEIGHT TRANSITIONS --- */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+}
+.accordion-content.open {
+  max-height: 384px; /* max-h-96 equal */
+}
+
+/* --- STICKY MOBILE BUY BAR --- */
+.sticky-buy-bar {
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* --- RESPONSIVE MEDIA OVERRIDES (MOBILE 768px Viewports) --- */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 4rem; /* Safe buffer for bottom tab bar navigation */
+  }
+  
+  header {
+    height: 4.5rem !important;
+  }
+  
+  body.pt-20 {
+    padding-top: 4.5rem !important;
+  }
+
+  /* Catalog View mobile overrides */
+  #catalog-view aside {
+    display: none !important; /* Hide sidebar filter on mobile, use slide-out drawer instead */
+  }
+  
+  #catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+  
+  .group .p-5 {
+    padding: 0.75rem !important;
+  }
+
+  .group h4 {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  .group p {
+    font-size: 0.75rem !important;
+  }
+
+  .group span {
+    font-size: 0.875rem !important;
+  }
+
+  .group button {
+    padding: 0.35rem 0.75rem !important;
+    font-size: 0.55rem !important;
+  }
+}
+
+/* --- CINEMATIC SECURE CHECKOUT LOADER SPLASH --- */
+#checkout-loader {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#checkout-loader.open {
+  display: flex !important;
+  opacity: 1 !important;
+}
+
+/* Payment Selector Card Chips Active states */
+.payment-chip {
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.payment-chip:hover {
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+.payment-chip.active-payment {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.payment-chip.active-payment i {
+  color: #ffffff !important;
+}
+.payment-chip.active-payment span {
+  color: #ffffff !important;
+}
+
+

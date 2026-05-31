@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeStore | Premium Global Marketplace</title>
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-[#faf8f9] text-[#1c1b1b] font-sans antialiased pt-20">
+
+  <!-- 1. COMPOSITE navbar -->
+  <header
+    class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm h-20 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-full relative">
+
+      <!-- LEFT: Hamburger menu (mobile only) -->
+      <button id="btn-hamburger" class="md:hidden p-2 -ml-2 text-black hover:opacity-75 focus:outline-none transition-opacity" title="Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+
+      <!-- LOGO & LINKS -->
+      <div class="flex items-center gap-12 md:static absolute left-1/2 -translate-x-1/2 md:translate-x-0">
+        <button id="nav-logo"
+          class="font-sans text-xl font-bold tracking-tight text-black cursor-pointer focus:outline-none uppercase">
+          LuxeStore
+        </button>
+
+        <div class="hidden md:flex items-center gap-8 font-sans h-full pt-1">
+          <button id="link-shop" class="text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-black focus:outline-none">
+            Shop
+          </button>
+          <button id="link-collections" class="text-xs font-bold uppercase tracking-widest text-black relative pb-2 pt-1 focus:outline-none">
+            <span>Collections</span>
+            <span id="underline-collections" class="absolute bottom-0 left-0 right-0 h-[2px] bg-black rounded-full"></span>
+          </button>
+          <button id="link-sustainability" class="text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-black focus:outline-none">
+            About
+          </button>
+          <button id="link-support" class="text-xs font-semibold uppercase tracking-widest text-gray-500 hover:text-black relative pb-2 pt-1 focus:outline-none">
+            <span>Support</span>
+            <span id="underline-support" class="absolute bottom-0 left-0 right-0 h-[2px] bg-black rounded-full hidden"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SEARCH & USER ACTIONS -->
+      <div class="flex items-center gap-2 sm:gap-6 ml-auto md:ml-0">
+
+        <!-- SEARCH BUTTON ICON (TRIGGERS OVERLAY) -->
+        <button id="btn-search-trigger" class="p-2 text-black hover:opacity-75 focus:outline-none transition-opacity" title="Search">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <!-- USER CONTROLS -->
+        <div class="flex items-center gap-1 sm:gap-3">
+          <button id="btn-wishlist" class="hidden sm:inline-flex p-2 text-black relative focus:outline-none hover:opacity-75"
+            title="View Wishlist">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </button>
+
+          <button id="btn-cart" class="p-2 text-black relative focus:outline-none hover:opacity-75" title="Open Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-badge"
+              class="absolute -top-1 -right-1 bg-black text-white text-[8px] w-4 h-4 flex items-center justify-center rounded-full font-extrabold border border-white">0</span>
+          </button>
+
+          <button id="btn-profile"
+            class="ml-1 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black text-white flex items-center justify-center font-bold text-xs shadow-md border border-gray-100 relative overflow-hidden focus:outline-none"
+            title="Profile">
+            <i data-lucide="user" class="w-4 h-4 text-white"></i>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. MAIN VIEWS LAYOUT -->
+  <main class="min-h-[70vh]">
+
+    <!-- E. HOME VIEW (DEFAULT) -->
+    <section id="home-view" class="view-transition pb-20">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- A. SHOP CATALOG VIEW (HIDDEN BY DEFAULT) -->
+    <section id="catalog-view" class="view-transition hidden pt-10 pb-20 max-w-7xl mx-auto px-6 md:px-12">
+      <div class="flex flex-col lg:flex-row gap-12">
+
+        <!-- L. FILTER SIDEBAR PANEL -->
+        <aside class="w-full lg:w-64 flex-shrink-0">
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-6">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-100">
+              <span class="text-sm font-bold text-black uppercase tracking-wider">Filters</span>
+              <button id="reset-filters"
+                class="text-[11px] font-bold text-gray-400 hover:text-black underline transition-colors focus:outline-none">
+                Reset All
+              </button>
+            </div>
+
+            <!-- CATEGORIES FILTER -->
+            <div class="space-y-3">
+              <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Categories</h4>
+              <div class="flex flex-col gap-3 pt-1 text-xs">
+                <label class="flex items-center gap-3 cursor-pointer select-none">
+                  <input type="checkbox" id="cat-outerwear"
+                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer" />
+                  <span id="cat-outerwear-lbl" class="text-xs font-medium text-gray-500">Outerwear</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer select-none">
+                  <input type="checkbox" id="cat-accessories"
+                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer" />
+                  <span id="cat-accessories-lbl" class="text-xs font-medium text-gray-500">Accessories</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer select-none">
+                  <input type="checkbox" id="cat-footwear"
+                    class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer" />
+                  <span id="cat-footwear-lbl" class="text-xs font-medium text-gray-500">Footwear</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- PRICE RANGE FILTER -->
+            <div class="space-y-4">
+              <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Price Range</h4>
+              <div class="pt-1">
+                <input type="range" id="price-slider" min="0" max="2000" step="50" value="2000"
+                  class="w-full h-1 bg-black rounded-lg appearance-none cursor-pointer accent-black" />
+                <div class="flex justify-between text-[11px] text-gray-500 font-mono mt-2 font-bold">
+                  <span>$0</span>
+                  <span id="price-slider-lbl">$2,000+</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- COLOR FILTER -->
+            <div class="space-y-3">
+              <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Color</h4>
+              <div class="flex flex-wrap gap-2 pt-1" id="color-swatches-container">
+                <!-- Circular swatches with dynamic borders -->
+                <button data-color="black" class="w-6 h-6 rounded-full bg-[#1c1b1b] border border-gray-200 cursor-pointer focus:outline-none transition-all duration-200 transform hover:scale-110 relative animate-swatch" title="Black">
+                  <span class="absolute inset-0.5 rounded-full border border-white opacity-0 hover:opacity-100 transition-opacity"></span>
+                </button>
+                <button data-color="tan" class="w-6 h-6 rounded-full bg-[#c9a076] border border-gray-200 cursor-pointer focus:outline-none transition-all duration-200 transform hover:scale-110 relative animate-swatch" title="Tan">
+                  <span class="absolute inset-0.5 rounded-full border border-white opacity-0 hover:opacity-100 transition-opacity"></span>
+                </button>
+                <button data-color="light grey" class="w-6 h-6 rounded-full bg-[#d1d3d4] border border-gray-200 cursor-pointer focus:outline-none transition-all duration-200 transform hover:scale-110 relative animate-swatch" title="Light Grey">
+                  <span class="absolute inset-0.5 rounded-full border border-white opacity-0 hover:opacity-100 transition-opacity"></span>
+                </button>
+                <button data-color="charcoal" class="w-6 h-6 rounded-full bg-[#3e4142] border border-gray-200 cursor-pointer focus:outline-none transition-all duration-200 transform hover:scale-110 relative animate-swatch" title="Charcoal">
+                  <span class="absolute inset-0.5 rounded-full border border-white opacity-0 hover:opacity-100 transition-opacity"></span>
+                </button>
+                <button data-color="cream" class="w-6 h-6 rounded-full bg-[#f5f2eb] border border-gray-200 cursor-pointer focus:outline-none transition-all duration-200 transform hover:scale-110 relative animate-swatch" title="Cream">
+                  <span class="absolute inset-0.5 rounded-full border border-white opacity-0 hover:opacity-100 transition-opacity"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SIZE FILTER -->
+            <div class="space-y-3">
+              <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Size</h4>
+              <div class="grid grid-cols-5 gap-1.5 pt-1" id="size-chips-container">
+                <button data-size="XS" class="py-1.5 text-[10px] font-bold border border-gray-150 bg-white text-black hover:border-black transition-colors focus:outline-none uppercase">XS</button>
+                <button data-size="S" class="py-1.5 text-[10px] font-bold border border-gray-150 bg-white text-black hover:border-black transition-colors focus:outline-none uppercase">S</button>
+                <button data-size="M" class="py-1.5 text-[10px] font-bold border border-black bg-black text-white hover:border-black transition-colors focus:outline-none uppercase">M</button>
+                <button data-size="L" class="py-1.5 text-[10px] font-bold border border-gray-150 bg-white text-black hover:border-black transition-colors focus:outline-none uppercase">L</button>
+                <button data-size="XL" class="py-1.5 text-[10px] font-bold border border-gray-150 bg-white text-black hover:border-black transition-colors focus:outline-none uppercase">XL</button>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- R. GRID LISTING -->
+        <main class="flex-grow">
+          <!-- Mockup Header layout with unified alignment -->
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-gray-100 pb-6 mb-8 gap-4">
+            <div class="space-y-1">
+              <h2 id="catalog-title" class="text-2xl md:text-3xl font-extrabold text-black tracking-tight uppercase">Search results for "Trench Coat"</h2>
+              <p id="collection-count" class="text-xs text-gray-500 font-semibold mt-1">12 items found</p>
+            </div>
+            
+            <div class="flex items-center gap-3 self-end sm:self-auto select-none">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Sort By</span>
+              <div class="relative">
+                <select id="sort-select"
+                  class="bg-transparent border-none text-black text-xs font-bold appearance-none outline-none pr-8 cursor-pointer py-1">
+                  <option value="Featured">Featured</option>
+                  <option value="low">Price: Low to High</option>
+                  <option value="high">Price: High to Low</option>
+                  <option value="pop">Highly Rated</option>
+                </select>
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-black">
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Filters Pills (Screenshot 2) -->
+          <div class="flex md:hidden items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none select-none">
+            <button id="btn-filters-mobile-drawer" class="px-4 py-2 border border-gray-200 bg-white text-black text-xs font-bold rounded-full flex items-center gap-1.5 focus:outline-none">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+              <span>Filters</span>
+            </button>
+            <button id="btn-pill-all" class="px-4 py-2 bg-black text-white text-xs font-bold rounded-full focus:outline-none">
+              All Items
+            </button>
+            <button id="btn-pill-accessories" class="px-4 py-2 bg-white border border-gray-200 text-gray-500 text-xs font-bold rounded-full focus:outline-none">
+              Accessories
+            </button>
+            <button id="btn-pill-footwear" class="px-4 py-2 bg-white border border-gray-200 text-gray-500 text-xs font-bold rounded-full focus:outline-none">
+              Footwear
+            </button>
+          </div>
+
+          <!-- CARDS CONTAINER -->
+          <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            <!-- Rendered via JS -->
+          </div>
+
+          <!-- PROGRESS & LOAD MORE -->
+          <div class="flex flex-col items-center gap-4 pt-16 select-none">
+            <span id="progress-text" class="text-xs text-gray-500 font-semibold">Showing 6 of 12 items</span>
+            <div class="w-48 h-1 bg-gray-100 rounded-full overflow-hidden">
+              <div id="progress-bar" class="bg-black h-full rounded-full transition-all duration-300" style="width: 50%;"></div>
+            </div>
+            <button id="btn-load-more" class="mt-4 px-12 py-4 border border-black bg-white hover:bg-black hover:text-white text-black text-xs font-bold uppercase tracking-widest transition-all duration-300 focus:outline-none">
+              Load More Results
+            </button>
+          </div>
+        </main>
+
+      </div>
+    </section>
+
+    <!-- B. PRODUCT DETAIL VIEW (HIDDEN BY DEFAULT) -->
+    <section id="detail-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- C. SHOPPING BAG VIEW (HIDDEN BY DEFAULT) -->
+    <section id="cart-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- D. WISHLIST VIEW (HIDDEN BY DEFAULT) -->
+    <section id="wishlist-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- F. ORDER RECEIPT VIEW (HIDDEN BY DEFAULT) -->
+    <section id="order-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- G. CHECKOUT VIEW (HIDDEN BY DEFAULT) -->
+    <section id="checkout-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- H. RETURNS PORTAL LANDING VIEW (HIDDEN BY DEFAULT) -->
+    <section id="returns-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- H.2 SELECT ITEMS TO RETURN VIEW (HIDDEN BY DEFAULT) -->
+    <section id="returns-select-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+    <!-- I. RETURN CONFIRMATION SUCCESS VIEW (HIDDEN BY DEFAULT) -->
+    <section id="returns-status-view" class="view-transition hidden pt-8 pb-20 max-w-7xl mx-auto px-6 md:px-12 bg-[#faf8f9]">
+      <!-- Rendered via JS -->
+    </section>
+
+  </main>
+
+  <!-- 3. LUXURY footer -->
+  <footer class="bg-white border-t border-gray-100 pt-16 pb-8 font-sans">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 pb-16">
+
+      <!-- BRAND -->
+      <div class="space-y-4">
+        <span class="text-xl font-bold tracking-tight text-black">LuxeStore</span>
+        <p class="text-xs text-gray-500 leading-relaxed max-w-xs font-medium">
+          Elevating your lifestyle through curated premium products and unparalleled customer service since 2024.
+        </p>
+        <p class="text-[11px] text-gray-400 pt-4 font-medium">© 2024 LuxeStore. All rights reserved.</p>
+      </div>
+
+      <!-- DIRECTORIES -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-black">Shopping</h4>
+        <ul class="space-y-2.5 text-xs text-gray-500 font-semibold">
+          <li><a href="#" class="hover:text-black transition-colors">All Products</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">New Arrivals</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Gift Cards</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Store Locator</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-black">Assistance</h4>
+        <ul class="space-y-2.5 text-xs text-gray-500 font-semibold">
+          <li><a href="#" onclick="alert('Concierge customer support is ready to assist you. Initiating live chat connection...')" class="hover:text-black transition-colors">Contact Us</a></li>
+          <li><a href="#" onclick="navigate('returns')" class="hover:text-black transition-colors">Shipping & Returns</a></li>
+          <li><a href="#" onclick="alert('Concierge help FAQ is active. Dialing center support...')" class="hover:text-black transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div class="space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-widest text-black">Newsletter</h4>
+        <p class="text-xs text-gray-500 leading-relaxed font-medium">
+          Subscribe for early access and exclusive drops.
+        </p>
+        <div class="flex pt-1 max-w-xs">
+          <input type="email" placeholder="Email Address"
+            class="bg-[#f1eeee]/65 border border-none rounded-none px-4 py-2.5 text-xs text-black placeholder:text-gray-400 focus:outline-none flex-grow" />
+          <button
+            class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 text-xs font-bold rounded-none uppercase tracking-wider cursor-pointer">
+            Join
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ICON STRIP -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-6 border-t border-gray-100 flex justify-end items-center gap-4">
+      <button
+        class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-150 text-gray-500 hover:text-black transition-colors">
+        <i data-lucide="globe" class="w-4 h-4"></i>
+      </button>
+      <button
+        class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-150 text-gray-500 hover:text-black transition-colors">
+        <i data-lucide="mail" class="w-4 h-4"></i>
+      </button>
+      <button
+        class="w-8 h-8 flex items-center justify-center rounded-full border border-gray-150 text-gray-500 hover:text-black transition-colors">
+        <i data-lucide="share-2" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+  <!-- 4. CINEMATIC SEARCH OVERLAY -->
+  <div id="search-overlay" class="fixed inset-0 z-[100] bg-white/95 backdrop-blur-md flex flex-col justify-start pt-24 px-6 md:px-12 hidden opacity-0 transition-all duration-300">
+    <!-- Close button on top-right -->
+    <button id="btn-search-close" class="absolute top-6 right-6 md:right-12 p-3 text-black hover:opacity-60 transition-opacity focus:outline-none">
+      <i data-lucide="x" class="w-7 h-7"></i>
+    </button>
+
+    <div class="max-w-4xl mx-auto w-full flex flex-col items-center">
+      <!-- Search Input Container -->
+      <div class="w-full border-b-2 border-black pb-4 mb-8 flex items-center gap-4 relative">
+        <i data-lucide="search" class="w-6 h-6 text-black"></i>
+        <input id="overlay-search-input" type="text" placeholder="What are you looking for?"
+          class="bg-transparent border-none focus:ring-0 text-xl md:text-3xl font-extrabold w-full text-black placeholder:text-gray-300 focus:outline-none uppercase tracking-tight" />
+        <button id="btn-clear-search" class="hidden text-gray-400 hover:text-black focus:outline-none">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Suggestion Tags -->
+      <div class="w-full flex flex-wrap items-center gap-3 mb-10 text-xs select-none">
+        <span class="text-gray-400 font-bold uppercase tracking-widest mr-2">Trending Searches:</span>
+        <button class="suggestion-tag px-4 py-2 bg-gray-50 hover:bg-black hover:text-white transition-colors duration-200 text-black font-semibold rounded-full focus:outline-none">Trench Coat</button>
+        <button class="suggestion-tag px-4 py-2 bg-gray-50 hover:bg-black hover:text-white transition-colors duration-200 text-black font-semibold rounded-full focus:outline-none">Leather Satchel</button>
+        <button class="suggestion-tag px-4 py-2 bg-gray-50 hover:bg-black hover:text-white transition-colors duration-200 text-black font-semibold rounded-full focus:outline-none">Artisan Loafers</button>
+        <button class="suggestion-tag px-4 py-2 bg-gray-50 hover:bg-black hover:text-white transition-colors duration-200 text-black font-semibold rounded-full focus:outline-none">Gold Aviators</button>
+      </div>
+
+      <!-- Live Search Results Area -->
+      <div class="w-full overflow-y-auto max-h-[55vh] pb-10" id="search-live-results-container">
+        <!-- Live Results Grid -->
+        <div id="search-live-results" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <!-- Rendered in real-time via JS -->
+        </div>
+        <!-- Search Footer Link -->
+        <div id="search-results-footer" class="hidden text-center pt-8 border-t border-gray-100 mt-8">
+          <button id="btn-view-all-results" class="text-sm font-black uppercase tracking-widest text-black underline underline-offset-4 hover:opacity-75 transition-opacity">
+            View All Matching Results in Catalog
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CINEMATIC TRANSACTION SECURE LOADER -->
+  <div id="checkout-loader" class="fixed inset-0 z-[150] bg-black/65 backdrop-blur-xl flex flex-col items-center justify-center hidden opacity-0 transition-all duration-300">
+    <div class="text-center space-y-6 max-w-sm px-6">
+      <div class="relative w-16 h-16 mx-auto">
+        <!-- Spinner gears / sparkles -->
+        <div class="absolute inset-0 rounded-full border-4 border-amber-500/10 border-t-amber-500 animate-spin" style="animation-duration: 1.2s;"></div>
+        <div class="absolute inset-2 rounded-full border-4 border-white/10 border-b-white animate-spin" style="animation-duration: 2s; animation-direction: reverse;"></div>
+      </div>
+      <div class="space-y-2">
+        <h3 class="text-white text-lg font-black uppercase tracking-widest font-sans">Securing Transaction</h3>
+        <p class="text-xs text-gray-400 font-semibold leading-relaxed">
+          Encrypting credit card billing details and initiating end-to-end boutique ledger settlement...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE FILTER DRAWER BACKDROP -->
+  <div id="filter-drawer-backdrop" class="fixed inset-0 bg-black/40 z-[110] hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- MOBILE FILTER DRAWER OVERLAY -->
+  <div id="mobile-filter-drawer" class="fixed top-0 right-0 w-80 h-full bg-[#faf8f9] z-[120] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col justify-between">
+    <!-- Header -->
+    <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-white select-none">
+      <span class="text-sm font-black uppercase tracking-wider text-black">Filters</span>
+      <button id="btn-filter-drawer-close" class="p-2 text-black hover:opacity-60 transition-opacity focus:outline-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Content (Scrollable) -->
+    <div class="flex-grow overflow-y-auto px-6 py-6 space-y-6">
+      <!-- Category Filter -->
+      <div class="space-y-3">
+        <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Category</h4>
+        <div class="flex flex-col gap-3 pt-1 text-xs">
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="m-cat-leather" class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer" />
+            <span id="m-cat-leather-lbl" class="text-xs font-semibold text-gray-500">Leather Goods</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="m-cat-outerwear" class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer" />
+            <span id="m-cat-outerwear-lbl" class="text-xs font-semibold text-gray-500">Outerwear</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="m-cat-basics" class="w-4 h-4 rounded border-gray-300 text-black focus:ring-black cursor-pointer" />
+            <span id="m-cat-basics-lbl" class="text-xs font-semibold text-gray-500">Timeless Basics</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Range Filter -->
+      <div class="space-y-4">
+        <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Price Range</h4>
+        <div class="pt-1">
+          <input type="range" id="m-price-slider" min="0" max="2500" step="50" value="2500" class="w-full h-1 bg-black rounded-lg appearance-none cursor-pointer accent-black" />
+          <div class="flex justify-between text-[11px] text-gray-500 font-mono mt-2 font-bold">
+            <span>$0</span>
+            <span id="m-price-slider-lbl">$2,500+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Material Tag Filter -->
+      <div class="space-y-3">
+        <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-[#747878]">Material</h4>
+        <div class="flex flex-wrap gap-2 pt-1" id="m-material-chips-container">
+          <button data-material="Silk" class="px-4 py-2 text-[10px] font-bold border border-gray-200 bg-white text-black hover:border-black rounded-full transition-all focus:outline-none uppercase">Silk</button>
+          <button data-material="Leather" class="px-4 py-2 text-[10px] font-bold border border-gray-200 bg-white text-black hover:border-black rounded-full transition-all focus:outline-none uppercase">Leather</button>
+          <button data-material="Cashmere" class="px-4 py-2 text-[10px] font-bold border border-gray-200 bg-white text-black hover:border-black rounded-full transition-all focus:outline-none uppercase">Cashmere</button>
+          <button data-material="Linen" class="px-4 py-2 text-[10px] font-bold border border-gray-200 bg-white text-black hover:border-black rounded-full transition-all focus:outline-none uppercase">Linen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Action Button -->
+    <div class="p-6 bg-white border-t border-gray-100">
+      <button id="btn-filter-drawer-apply" class="w-full py-4 bg-black hover:bg-gray-800 text-white text-xs font-black uppercase tracking-widest text-center transition-colors focus:outline-none">
+        Apply Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM TAB NAVIGATION BAR -->
+  <div class="fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-100 z-50 flex justify-around items-center md:hidden shadow-[0_-2px_10px_rgba(0,0,0,0.025)]">
+    <button id="btn-bottom-shop" class="flex flex-col items-center gap-1 text-black transition-colors focus:outline-none">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[9px] font-bold uppercase tracking-widest">Shop</span>
+    </button>
+    <button id="btn-bottom-explore" class="flex flex-col items-center gap-1 text-gray-400 hover:text-black transition-colors focus:outline-none">
+      <i data-lucide="search" class="w-5 h-5"></i>
+      <span class="text-[9px] font-bold uppercase tracking-widest">Explore</span>
+    </button>
+    <button id="btn-bottom-wishlist" class="flex flex-col items-center gap-1 text-gray-400 hover:text-black transition-colors focus:outline-none relative">
+      <i data-lucide="heart" class="w-5 h-5"></i>
+      <span class="text-[9px] font-bold uppercase tracking-widest">Wishlist</span>
+    </button>
+    <button id="btn-bottom-cart" class="flex flex-col items-center gap-1 text-gray-400 hover:text-black transition-colors focus:outline-none relative">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+      <span class="text-[9px] font-bold uppercase tracking-widest">Cart</span>
+      <span id="bottom-cart-badge" class="absolute -top-1 right-2 bg-black text-white text-[7px] w-3.5 h-3.5 flex items-center justify-center rounded-full font-extrabold border border-white">0</span>
+    </button>
+  </div>
+
+  <!-- Javascript Script Connection -->
+  <script src="app.js"></script>
+</body>
+
+</html>

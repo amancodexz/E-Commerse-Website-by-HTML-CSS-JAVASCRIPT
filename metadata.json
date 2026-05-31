@@ -1,0 +1,6 @@
+{
+  "name": "LuxeStore",
+  "description": "An elevated corporate modern luxury marketplace featuring premium curated accessories, Swiss timepieces, premium acoustics, and high-end fashion garments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
